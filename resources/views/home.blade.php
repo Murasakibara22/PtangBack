@@ -16,7 +16,7 @@
                             <img src="{{ asset('assets/images/card.png') }}" alt="" class="mw-100">
                             <div class="card-info text-white">
                                 <p class="mb-1">Compte principal</p>
-                                <h2 class="fs-36 text-white mb-sm-4 mb-3">793 849,64  CHF</h2>
+                                <h2 class="fs-36 text-white mb-sm-4 mb-3">9 800 000,32  EUR</h2>
                                 <div class="d-flex align-items-center justify-content-between mb-sm-5 mb-3">
                                     <img src="{{ asset('assets/images/dual-dot.png') }}" alt="" class="dot-img">
                                     <h4 class="fs-20 text-white mb-0">**** **** **** 576</h4>
@@ -36,8 +36,8 @@
                         <div class="card bgl-primary card-body overflow-hidden p-0 d-flex rounded">
                             <div class="p-0 text-center mt-3">
                                 <span class="text-black">Frais de déblocage</span>
-                                <h3 class="text-black fs-20 mb-0 font-w600">3 975 CHF</h3>
-                                <small>10,000 CHF</small>
+                                <h3 class="text-black fs-20 mb-0 font-w600">3 975 EUR</h3>
+                                <small>10,000 EUR</small>
                             </div>
                             <canvas id="lineChart" height="300" class="mt-auto line-chart-demo"></canvas>
                         </div>
@@ -51,7 +51,7 @@
                             <div class="card-header flex-wrap border-0 pb-0">
                                 <div class="me-3 mb-2">
                                     <p class="fs-14 mb-1">Revenus</p>
-                                    <span class="fs-24 text-black font-w600">12 410,00CHF</span>
+                                    <span class="fs-24 text-black font-w600">12 410,00EUR</span>
                                 </div>
                                 <span class="fs-12 mb-2">
                                     <svg width="21" height="15" viewBox="0 0 21 15" fill="none"
@@ -83,7 +83,7 @@
                             <div class="card-header flex-wrap border-0 pb-0">
                                 <div class="me-3 mb-2">
                                     <p class="fs-14 mb-1">Dépenses</p>
-                                    <span class="fs-24 text-black font-w600">5 600,00CHF</span>
+                                    <span class="fs-24 text-black font-w600">5 600,00EUR</span>
                                 </div>
                                 <span class="fs-12 mb-2">
                                     <svg width="21" height="15" viewBox="0 0 21 15" fill="none"
@@ -164,7 +164,7 @@
                                                 <div>
                                                     <p class="fs-14 mb-2">Investissement</p>
                                                     <span class="fs-18 font-w500"><span
-                                                            class="text-black me-2">0,00CHF</span>/20,000CHF</span>
+                                                            class="text-black me-2">0,00EUR</span>/20,000EUR</span>
                                                 </div>
                                             </div>
                                             <div class="d-flex col-xl-12 col-xxl-6 col-md-12 col-sm-6 mb-4">
@@ -176,7 +176,7 @@
                                                 <div>
                                                     <p class="fs-14 mb-2">Factures</p>
                                                     <span class="fs-18 font-w500"><span
-                                                            class="text-black me-2">0,00CHF</span>/5,000CHF</span>
+                                                            class="text-black me-2">0,00EUR</span>/5,000EUR</span>
                                                 </div>
                                             </div>
                                             <div class="d-flex col-xl-12 col-xxl-6 col-md-12 col-sm-6 mb-4">
@@ -188,7 +188,7 @@
                                                 <div>
                                                     <p class="fs-14 mb-2">Restaurant</p>
                                                     <span class="fs-18 font-w500"><span
-                                                            class="text-black me-2">0CHF</span>/$1,000CHF</span>
+                                                            class="text-black me-2">0EUR</span>/$1,000EUR</span>
                                                 </div>
                                             </div>
                                             <div class="d-flex col-xl-12 col-xxl-6 col-md-12 col-sm-6 mb-4">
@@ -200,7 +200,7 @@
                                                 <div>
                                                     <p class="fs-14 mb-2">Immobilier</p>
                                                     <span class="fs-18 font-w500"><span
-                                                            class="text-black me-2">0,00CHF</span>/4,000CHF</span>
+                                                            class="text-black me-2">0,00EUR</span>/4,000EUR</span>
                                                 </div>
                                             </div>
                                         </div>
