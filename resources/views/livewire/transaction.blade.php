@@ -132,7 +132,7 @@
 						<tbody>
                             @if(!is_null($transaction_list) && $transaction_list->count() > 0)
                             @foreach ($transaction_list as $item_transac)
-                                <tr>
+                                <tr class=" @if($item_transac->type =='Débit') bg-success @else bg-warning @endif">
                                     <td><span class="text-black font-w500">{{substr($item_transac->ref, 0, 15)}} </span></td>
                                     <td><span class="text-black text-nowrap">{{ date('j M,Y', strtotime($item_transac->created_at) ) }}</span></td>
                                     <td>
@@ -144,13 +144,13 @@
                                     </td>
                                     <td><span class="text-black fs-16 font-w600">{{ $item_transac->montant}} EUR</span></td>
 									 <td>
-                                        <span class="text-black ms-5">{{$item_transac->type}} </span>
+                                        {{$item_transac->type}}
                                     </td>
                                     <td>
-                                        <span class="text-black ms-5">{{$item_transac->etab_banque}} </span>
+                                        {{$item_transac->etab_banque}}
                                     </td>
                                     <td>
-                                        <span class="text-black ms-5">{{$item_transac->send_by}} </span>
+                                        {{$item_transac->send_by}}
                                     </td>
                                    
                                     {{-- <td><button type="button" class="btn btn-sm btn-success" disabled>Envoyer</button></td> --}}
