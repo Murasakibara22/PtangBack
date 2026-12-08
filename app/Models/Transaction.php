@@ -17,6 +17,8 @@ class Transaction extends Model
         'montant',
         'description',
         'ref',
+        'type',
+        'send_by',
         'numero_compte',
         'nom_banque',
         'slug',

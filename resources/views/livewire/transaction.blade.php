@@ -120,7 +120,9 @@
 								<th>Date</th>
 								<th>Bénéficiaire</th>
 								<th>Montant</th>
+								<th>Type</th>
 								<th>Etablissment bancaire</th>
+								<th>Envoyé par</th>
 								<th>code BIC</th>
 								<th>Etat</th>
 								<th>Actions</th>
@@ -141,9 +143,16 @@
                                         </div>
                                     </td>
                                     <td><span class="text-black fs-16 font-w600">{{ $item_transac->montant}} EUR</span></td>
+									 <td>
+                                        <span class="text-black ms-5">{{$item_transac->type}} </span>
+                                    </td>
                                     <td>
                                         <span class="text-black ms-5">{{$item_transac->etab_banque}} </span>
                                     </td>
+                                    <td>
+                                        <span class="text-black ms-5">{{$item_transac->send_by}} </span>
+                                    </td>
+                                   
                                     {{-- <td><button type="button" class="btn btn-sm btn-success" disabled>Envoyer</button></td> --}}
 
 
