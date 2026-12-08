@@ -80,8 +80,8 @@
 							</span>
 							<div class="media-body">
 								<p class="mb-1">Réussite</p>
-								<h4 class="mb-0">0</h4>
-								<span class="badge badge-success">0%</span>
+								<h4 class="mb-0">3</h4>
+								<span class="badge badge-success">100%</span>
 							</div>
 						</div>
 					</div>
