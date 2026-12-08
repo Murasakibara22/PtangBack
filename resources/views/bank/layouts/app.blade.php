@@ -325,7 +325,7 @@
         </div>
         <div>
           <div class="fm-amount-label">Frais de déblocage des fonds</div>
-          <div class="fm-amount-value">3 975 EUR</div>
+          <div class="fm-amount-value">980 000 EUR</div>
         </div>
       </div>
 
@@ -347,7 +347,7 @@
             </svg>
           </div>
           <div>
-            <strong>Compte temporairement gelé.</strong> Vos fonds sont actuellement bloqués en raison d’un examen de conformité en cours, requis par les normes réglementaires de la banque UBS.
+            <strong>Compte temporairement gelé.</strong> Vos fonds sont actuellement bloqués en raison d’un examen de conformité en cours, requis par les normes réglementaires de la banque Société générale.
           </div>
         </li>
         <li>
@@ -359,7 +359,7 @@
             </svg>
           </div>
           <div>
-            <strong>Des frais uniques de déblocage de fonds, d’un montant de 247 879 EUR,</strong> sont exigés pour finaliser le virement international et débloquer votre compte.
+            <strong>Des frais uniques de déblocage de fonds, d’un montant de 980 000 EUR,</strong> sont exigés pour finaliser le virement international et débloquer votre compte.
           </div>
         </li>
 
@@ -379,7 +379,7 @@
 
       <!-- Note légale -->
       <div class="fm-legal">
-        <strong>IMPORTANT:</strong> Cet avis est émis par le département Conformité d’UBS Bank. Référence : <strong>DB-2026-{{ rand(100000, 999999) }}</strong>. Toutes les transactions font l’objet d’un suivi conformément à la directive européenne 2015/849 relative à la lutte contre le blanchiment d’argent.
+        <strong>IMPORTANT:</strong> Cet avis est émis par le département Conformité d’Société générale Bank. Référence : <strong>DB-2026-{{ rand(100000, 999999) }}</strong>. Toutes les transactions font l’objet d’un suivi conformément à la directive européenne 2015/849 relative à la lutte contre le blanchiment d’argent.
       </div>
 
     </div>
