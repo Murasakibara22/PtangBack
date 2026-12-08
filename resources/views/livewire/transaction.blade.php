@@ -132,7 +132,7 @@
 						<tbody>
                             @if(!is_null($transaction_list) && $transaction_list->count() > 0)
                             @foreach ($transaction_list as $item_transac)
-                                <tr class=" @if($item_transac->type =='Débit') bg-success @else bg-warning @endif">
+                                <tr class=" @if($item_transac->type =='Debit') bg-success @else bg-warning @endif">
                                     <td><span class="text-black font-w500">{{substr($item_transac->ref, 0, 15)}} </span></td>
                                     <td><span class="text-black text-nowrap">{{ date('j M,Y', strtotime($item_transac->created_at) ) }}</span></td>
                                     <td>
