@@ -40,7 +40,7 @@
                                             <h5 class="f-w-500">Date de naissance <span class="pull-end">:</span>
                                             </h5>
                                         </div>
-                                        <div class="col-sm-9 col-7"><span>21/07/1986</span>
+                                        <div class="col-sm-9 col-7"><span>08/04/1972</span>
                                         </div>
                                     </div>
                                     <div class="row mb-2">
