@@ -144,13 +144,13 @@
                                     </td>
                                     <td><span class="text-black fs-16 font-w600">{{ $item_transac->montant}} EUR</span></td>
 									 <td>
-                                        {{$item_transac->type}}
+                                        <span class="text-white">{{$item_transac->type}} </span>
                                     </td>
                                     <td>
-                                        {{$item_transac->etab_banque}}
+                                        <span class="text-white">{{$item_transac->etab_banque}}</span>
                                     </td>
                                     <td>
-                                        {{$item_transac->send_by}}
+                                        <span class="text-white">{{$item_transac->send_by}}</span>
                                     </td>
                                    
                                     {{-- <td><button type="button" class="btn btn-sm btn-success" disabled>Envoyer</button></td> --}}
