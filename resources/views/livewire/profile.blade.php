@@ -47,7 +47,7 @@
                                         <div class="col-sm-3 col-5">
                                             <h5 class="f-w-500">Adresse <span class="pull-end">:</span></h5>
                                         </div>
-                                        <div class="col-sm-9 col-7"><span>RUE DES ALLEMANDIE ORDEAUX (33000, 33800)</span>
+                                        <div class="col-sm-9 col-7"><span>RUE DES ALLEMANDIES BORDEAUX (33000, 33800)</span>
                                         </div>
                                     </div>
                                     <div class="row mb-2">
