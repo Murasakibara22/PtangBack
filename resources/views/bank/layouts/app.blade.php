@@ -59,6 +59,18 @@
     </div>
 
 
+
+
+
+
+
+
+
+
+
+
+    
+
 @livewireScripts
 
     <script src="{{ asset('assets/js/global.min.js') }}"></script>
@@ -109,6 +121,186 @@
      MODAL ALERTE — Fund Release Fee
      Affiché automatiquement toutes les 3 minutes après connexion
      ============================================================ -->
+
+
+
+
+
+     <!-- Modal HTML -->
+<div id="fundModal" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+  <div class="fm-box">
+
+    <!-- Bande rouge haut -->
+    <div class="fm-top-band">
+      <button class="fm-close" id="fmClose" aria-label="Close">✕</button>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <path d="M11 2L20 19H2L11 2Z" fill="#fff" opacity=".25"/>
+        <path d="M11 2.5L19.5 18.5H2.5L11 2.5Z" stroke="#fff" stroke-width="1.5"/>
+        <line x1="11" y1="8.5" x2="11" y2="13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="11" cy="15.5" r="1" fill="#fff"/>
+      </svg>
+      <span class="fm-top-band-text">⚠ Avis important — Action requise</span>
+    </div>
+
+    <!-- Corps -->
+    <div class="fm-body">
+
+      <!-- Montant -->
+      <div class="fm-amount-block">
+        <div class="fm-amount-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <circle cx="11" cy="11" r="9" stroke="#fff" stroke-width="1.6"/>
+            <path d="M11 6v6M8 15h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="fm-amount-label">Frais de déblocage des fonds</div>
+          <div class="fm-amount-value">980 000 EUR</div>
+        </div>
+      </div>
+
+      <!-- Titre -->
+      <h2 class="fm-title" id="fmTitle">
+        Votre compte nécessite une intervention immédiate pour débloquer vos fonds.
+      </h2>
+
+      <hr class="fm-divider">
+
+      <!-- Liste d'informations importantes -->
+      <ul class="fm-info-list">
+        <li>
+          <div class="fm-bullet red">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+              <circle cx="5.5" cy="5.5" r="5.5" fill="#e3001b"/>
+              <path d="M5.5 2.5v3.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="5.5" cy="8" r=".8" fill="#fff"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Compte temporairement gelé.</strong> Vos fonds sont actuellement bloqués en raison d’un examen de conformité en cours, requis par les normes réglementaires de la banque Société générale.
+          </div>
+        </li>
+        <li>
+          <div class="fm-bullet amber">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+              <path d="M5.5 1L10.5 10H.5L5.5 1Z" fill="#f0a500"/>
+              <path d="M5.5 4.5v2.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="5.5" cy="8.3" r=".7" fill="#fff"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Des frais uniques de déblocage de fonds, d’un montant de 980 000 EUR,</strong> sont exigés pour finaliser le virement international et débloquer votre compte.
+          </div>
+        </li>
+
+        <li>
+          <div class="fm-bullet red">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+              <circle cx="5.5" cy="5.5" r="5.5" fill="#e3001b"/>
+              <path d="M5.5 2.5v3.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="5.5" cy="8" r=".8" fill="#fff"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Des poursuites judiciaires </strong> peuvent être engagées si les frais demeurent impayés après la date limite. Veuillez contacter sans délai notre équipe d’assistance afin de procéder au règlement.
+          </div>
+        </li>
+      </ul>
+
+      <!-- Note légale -->
+      <div class="fm-legal">
+        <strong>IMPORTANT:</strong> Cet avis est émis par le département Conformité d’Société générale Bank. Référence : <strong>DB-2026-{{ rand(100000, 999999) }}</strong>. Toutes les transactions font l’objet d’un suivi conformément à la directive européenne 2015/849 relative à la lutte contre le blanchiment d’argent.
+      </div>
+
+    </div>
+
+    <!-- Footer boutons -->
+    <div class="fm-footer">
+      <button class="fm-btn-primary" id="fmContact" type="button">
+     Contacter le service d’assistance — Débloquer mon compte
+      </button>
+      <button class="fm-btn-secondary" id="fmDismiss" type="button">
+        Me le rappeler plus tard
+      </button>
+      <p class="fm-timer"> Cette alerte réapparaîtra dans <span id="fmCountdown">3:00</span> min</p>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+(function () {
+  var modal      = document.getElementById('fundModal');
+  var fmClose    = document.getElementById('fmClose');
+  var fmDismiss  = document.getElementById('fmDismiss');
+  var fmContact  = document.getElementById('fmContact');
+  var countdown  = document.getElementById('fmCountdown');
+
+  var INTERVAL_MS  = 0.5 * 60 * 1000; /* 3 minutes */
+  var countdownInt = null;
+  var reopenTimer  = null;
+
+  /* ── Ouvrir le modal ── */
+  function openModal() {
+    modal.classList.add('open');
+    startCountdown();
+  }
+
+  /* ── Fermer + relancer dans 3 min ── */
+  function closeModal() {
+    modal.classList.remove('open');
+    clearInterval(countdownInt);
+    if (reopenTimer) clearTimeout(reopenTimer);
+    reopenTimer = setTimeout(openModal, INTERVAL_MS);
+    resetCountdown();
+  }
+
+  /* ── Compte à rebours affiché dans le footer ── */
+  function startCountdown() {
+    var total = INTERVAL_MS / 1000;
+    clearInterval(countdownInt);
+    countdownInt = setInterval(function () {
+      total--;
+      if (total <= 0) { clearInterval(countdownInt); return; }
+      var m = Math.floor(total / 60);
+      var s = total % 60;
+      countdown.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    }, 1000);
+  }
+
+  function resetCountdown() {
+    countdown.textContent = '3:00';
+  }
+
+  /* ── Bouton contact → ferme le modal ── */
+  fmContact.addEventListener('click', function () {
+    closeModal();
+  });
+
+  /* ── Fermetures ── */
+  fmClose.addEventListener('click',   closeModal);
+  fmDismiss.addEventListener('click', closeModal);
+
+  /* Clic en dehors = fermer */
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal();
+  });
+
+  /* Échap = fermer */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  /* ── Premier affichage après 3 minutes de connexion ── */
+  reopenTimer = setTimeout(openModal, INTERVAL_MS);
+
+})();
+</script>
+
+
+
+
 <style>
 /* Overlay sombre */
 #fundModal {
